@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chaithra T L — WordPress Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #151515;
+    --card: #1c1c1c;
+    --border: #2a2a2a;
+    --accent: #c8f04e;
+    --accent2: #7ef4a0;
+    --text: #f0ede6;
+    --muted: #888;
+    --heading: 'Playfair Display', serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--heading); font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .blob1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(200,240,78,0.07) 0%, transparent 70%); top: -120px; right: -120px; animation: pulse 8s ease-in-out infinite; }
+  .blob2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(126,244,160,0.05) 0%, transparent 70%); bottom: 0; left: -100px; animation: pulse 10s ease-in-out infinite reverse; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+  .pill {
+    display: inline-block;
+    background: rgba(200,240,78,0.1);
+    border: 1px solid rgba(200,240,78,0.3);
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.6rem;
+  }
+  h1.hero-name { font-family: var(--heading); font-size: clamp(3.2rem, 7vw, 6rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  h1.hero-name span { color: var(--accent); }
+  .hero-sub { font-size: 1rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .hero-bio { font-size: 0.95rem; color: #bbb; max-width: 560px; line-height: 1.8; margin-bottom: 2.2rem; }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { background: var(--accent); color: #0d0d0d; padding: 0.75rem 1.8rem; border-radius: 3rem; font-weight: 500; text-decoration: none; font-size: 0.88rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,240,78,0.25); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); padding: 0.75rem 1.8rem; border-radius: 3rem; font-weight: 400; text-decoration: none; font-size: 0.88rem; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .stats-row { display: flex; gap: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: var(--heading); font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SHARED */
+  section { padding: 5rem 3rem; position: relative; z-index: 1; }
+  .sec-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .sec-title { font-family: var(--heading); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2.5rem; line-height: 1.1; }
+  .divider { height: 1px; background: var(--border); }
+
+  /* SKILLS — no icons */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.6rem; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-card h3 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 0.2rem 0.65rem; border-radius: 2rem; font-size: 0.76rem; color: #ccc; }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; gap: 2rem; }
+  .tl-item { display: grid; grid-template-columns: 170px 1fr; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-period { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.25rem; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); }
+  .tl-content h3 { font-family: var(--heading); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .tl-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .tl-content ul li { font-size: 0.88rem; color: #bbb; padding-left: 1.2rem; position: relative; }
+  .tl-content ul li::before { content: '->'; position: absolute; left: 0; color: var(--accent); font-size: 0.78rem; }
+
+  /* ── PROJECTS (merged: live sites + project descriptions) ── */
+  #projects { background: var(--surface); }
+
+  /* Sub-heading inside section */
+  .sub-heading {
+    font-family: var(--heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Live site cards (prominent, full-width link) */
+  .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.2rem; margin-bottom: 3.5rem; }
+  .wp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.6rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .wp-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(200,240,78,0.07); }
+  .wp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+  .wp-cat { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(200,240,78,0.08); border: 1px solid rgba(200,240,78,0.2); padding: 0.18rem 0.55rem; border-radius: 2rem; }
+  .wp-arrow { color: var(--muted); font-size: 1rem; transition: color 0.2s, transform 0.2s; }
+  .wp-card:hover .wp-arrow { color: var(--accent); transform: translate(2px,-2px); }
+  .wp-card h3 { font-family: var(--heading); font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+  .wp-card p { font-size: 0.83rem; color: #999; line-height: 1.65; flex: 1; }
+  .wp-url { font-size: 0.73rem; color: var(--muted); font-family: monospace; margin-top: 0.3rem; }
+
+  /* Notable work / case-study cards */
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.8rem; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .proj-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .proj-num { font-family: var(--heading); font-size: 2.8rem; font-weight: 900; color: rgba(200,240,78,0.07); position: absolute; top: 0.8rem; right: 1.2rem; line-height: 1; }
+  .proj-card h3 { font-family: var(--heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem; line-height: 1.3; }
+  .proj-card p { font-size: 0.86rem; color: #aaa; line-height: 1.7; }
+  .proj-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .badge { background: rgba(200,240,78,0.07); border: 1px solid rgba(200,240,78,0.2); color: var(--accent); font-size: 0.7rem; padding: 0.18rem 0.55rem; border-radius: 2rem; letter-spacing: 0.03em; }
+
+  /* CONTACT — no icons */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-left p { color: #aaa; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.8rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .c-link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: #ccc;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, transform 0.2s, color 0.2s;
+  }
+  .c-link:hover { border-color: var(--accent); transform: translateX(4px); color: var(--text); }
+  .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 2rem; }
+  .contact-card h3 { font-family: var(--heading); font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .contact-card > p { color: var(--muted); font-size: 0.84rem; margin-bottom: 1.2rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .lbl { color: var(--muted); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.68rem; }
+    section { padding: 3.5rem 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .stats-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CTL.</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-inner">
+    <div class="pill">Open to Opportunities</div>
+    <h1 class="hero-name">Chaithra<br/><span>T L</span></h1>
+    <p class="hero-sub">WordPress Developer &nbsp;&middot;&nbsp; Bangalore, India</p>
+    <p class="hero-bio">
+      Detail-oriented WordPress Developer with 2 years of experience building, customizing, and optimizing high-performance websites. Specialized in dynamic CMS solutions using CPT &amp; ACF, custom data-driven dashboards, and SEO-friendly responsive designs.
+    </p>
+    <div class="cta-row">
+      <a href="mailto:chaithratl2002@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/chaithra-lakshminarayana" target="_blank" class="btn-ghost">LinkedIn &nearr;</a>
+    </div>
+    <div class="stats-row">
+      <div><div class="stat-num">2+</div><div class="stat-lbl">Years Experience</div></div>
+      <div><div class="stat-num">13+</div><div class="stat-lbl">Live Websites</div></div>
+      <div><div class="stat-num">4+</div><div class="stat-lbl">Tech Platforms</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-label">What I work with</p>
+  <h2 class="sec-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Core Development</h3>
+      <div class="tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">jQuery</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>WordPress Ecosystem</h3>
+      <div class="tags">
+        <span class="tag">Custom Post Types</span>
+        <span class="tag">ACF</span>
+        <span class="tag">Elementor</span>
+        <span class="tag">Kadence</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>CMS &amp; Platforms</h3>
+      <div class="tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">Zoho</span>
+        <span class="tag">Wix</span>
+        <span class="tag">WildApricot</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Tools &amp; Integrations</h3>
+      <div class="tags">
+        <span class="tag">Formidable Forms</span>
+        <span class="tag">WPDataTables</span>
+        <span class="tag">Razorpay API</span>
+        <span class="tag">SEO Optimization</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="sec-label">Where I have worked</p>
+  <h2 class="sec-title">Experience</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div>
+        <div class="tl-period">May 2025 &ndash; Present</div>
+        <div class="tl-co">Sharvii Technologies<br/>Bangalore</div>
+      </div>
+      <div class="tl-content">
+        <h3>Web Developer</h3>
+        <ul>
+          <li>Architected dynamic website structures using CPT and ACF to streamline content management for non-technical users.</li>
+          <li>Designed high-conversion WordPress sites using Kadence and Elementor.</li>
+          <li>Built custom reporting dashboards with Formidable Forms and WPDataTables, supporting multi-format exports (CSV, Excel, PDF).</li>
+          <li>Enhanced site interactivity and performance through JavaScript/jQuery and image caching.</li>
+          <li>Collaborated with teams to ensure SEO-friendly and fully responsive designs.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div>
+        <div class="tl-period">Aug 2023 &ndash; Mar 2025</div>
+        <div class="tl-co">SociallyGood<br/>Bangalore</div>
+      </div>
+      <div class="tl-content">
+        <h3>Solution Developer</h3>
+        <ul>
+          <li>Collaborated with design teams to translate UI/UX concepts into fully responsive, functional websites.</li>
+          <li>Integrated Razorpay payment gateways into WildApricot via API for seamless transactions.</li>
+          <li>Managed data-heavy WordPress environments using WPDataTables for automated reporting.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS — merged: Live Sites + Notable Work -->
+<section id="projects">
+  <p class="sec-label">What I have built</p>
+  <h2 class="sec-title">Projects</h2>
+
+  <!-- Live WordPress Sites -->
+  <p class="sub-heading">Live WordPress Sites</p>
+  <div class="wp-grid">
+
+    <a href="https://btfglobal.org/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">NGO / Community</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>Bharat Tech Foundation</h3>
+      <p>Global alliance of Indian engineers focused on nation building — features events, memberships, mentor booking, and community discussions.</p>
+      <div class="wp-url">btfglobal.org</div>
+    </a>
+
+    <a href="https://trac.cmcaindia.org/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">Education / Programs</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>CMCA India</h3>
+      <p>Training and certification platform with program listings, about pages, and fully responsive layouts built on WordPress.</p>
+      <div class="wp-url">trac.cmcaindia.org</div>
+    </a>
+
+    <a href="https://jayabharathospital.com/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">Healthcare</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>Jayabharat Hospital</h3>
+      <p>Full-featured hospital website with patient guide, gallery, news &amp; media, and department-wise information pages.</p>
+      <div class="wp-url">jayabharathospital.com</div>
+    </a>
+
+    <a href="https://kulkarniandco.com/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">Legal / Corporate</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>Kulkarni &amp; Co.</h3>
+      <p>Professional law firm site covering High Court, District Courts, Arbitration, and Mediation with team and media sections.</p>
+      <div class="wp-url">kulkarniandco.com</div>
+    </a>
+
+    <a href="https://navdrushti.org/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">NGO / Healthcare</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>Navdrushti</h3>
+      <p>Healthcare-focused NGO site with focus areas, projects, team profiles, and donation integration.</p>
+      <div class="wp-url">navdrushti.org</div>
+    </a>
+
+    <a href="https://youthforseva.org/" target="_blank" class="wp-card">
+      <div class="wp-head">
+        <span class="wp-cat">Non-Profit / Volunteering</span>
+        <span class="wp-arrow">&nearr;</span>
+      </div>
+      <h3>Youth for Seva</h3>
+      <p>Large-scale volunteering platform with CSR collaborations, fundraising campaigns, partner NGOs, events, and careers sections.</p>
+      <div class="wp-url">youthforseva.org</div>
+    </a>
+
+  </div>
+
+  <!-- Notable Work -->
+  <p class="sub-heading">Notable Work</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <h3>Dynamic CMS &amp; Custom Content Engine</h3>
+      <p>Developed a scalable content system using Custom Post Types and Advanced Custom Fields. Built custom templates to display dynamic data, reducing manual page updates and improving site maintainability.</p>
+      <div class="proj-tech">
+        <span class="badge">WordPress</span>
+        <span class="badge">CPT</span>
+        <span class="badge">ACF</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <h3>Data-Driven Reporting Dashboard</h3>
+      <p>Integrated Formidable Forms with WPDataTables to create embedded dashboards with live filtering and multi-format export options (CSV, Excel, PDF) for data-heavy environments.</p>
+      <div class="proj-tech">
+        <span class="badge">WPDataTables</span>
+        <span class="badge">Formidable Forms</span>
+        <span class="badge">WordPress</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <h3>SEO-Optimized Corporate Site</h3>
+      <p>Designed and deployed a responsive service-based website with a focus on core web vitals and mobile performance, improving search rankings and user engagement.</p>
+      <div class="proj-tech">
+        <span class="badge">WordPress</span>
+        <span class="badge">SEO</span>
+        <span class="badge">Elementor</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="sec-label">Let us connect</p>
+  <h2 class="sec-title">Contact</h2>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p>I am open to full-time roles, freelance projects, and exciting collaborations. Feel free to reach out anytime!</p>
+      <div class="contact-links">
+        <a href="mailto:chaithratl2002@gmail.com" class="c-link">chaithratl2002@gmail.com</a>
+        <a href="tel:+919606666119" class="c-link">+91 9606666119</a>
+        <a href="https://www.linkedin.com/in/chaithra-lakshminarayana" target="_blank" class="c-link">linkedin.com/in/chaithra-lakshminarayana &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Quick Info</h3>
+      <p>Snapshot for recruiters</p>
+      <div class="info-row"><span class="lbl">Location</span><span>Bangalore, India</span></div>
+      <div class="info-row"><span class="lbl">Experience</span><span>2+ Years</span></div>
+      <div class="info-row"><span class="lbl">Education</span><span>BCA &mdash; Dec 2022</span></div>
+      <div class="info-row"><span class="lbl">College</span><span>Sir M. Visvesvaraya Govt. Science College</span></div>
+      <div class="info-row"><span class="lbl">Specialization</span><span>WordPress Development</span></div>
+      <div class="info-row"><span class="lbl">Status</span><span style="color:var(--accent)">Open to Work</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Chaithra T L &nbsp;&middot;&nbsp; WordPress Developer &nbsp;&middot;&nbsp; Bangalore, India</p>
+</footer>
+
+</body>
+</html>
